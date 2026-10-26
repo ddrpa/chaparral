@@ -29,6 +29,8 @@ public class DesensitizerFactory {
                     return new EmailAddressMaskingDesensitizer();
                 case ID_CARD:
                     return new IDCardMaskingDesensitizer();
+                case IP:
+                    return new IpAddressMaskingDesensitizer();
                 case NAME:
                     return new NameMaskingDesensitizer();
                 case SOCIAL_MEDIA:
