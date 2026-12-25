@@ -1,18 +1,17 @@
 package cc.ddrpa.chaparral.desensitizer;
 
 import cc.ddrpa.chaparral.annotation.Sensitive;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import org.junit.jupiter.api.Test;
 
 import static cc.ddrpa.chaparral.enums.DesensitizeStrategy.NAME;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class NameDesensitizeTest {
-    private static final ObjectMapper mapper = new ObjectMapper();
+    private static final JsonMapper mapper = JsonMapper.builder().build();
 
     @Test
-    void should_desensitize() throws JsonProcessingException {
+    void should_desensitize() {
         String original = "张三";
         assertEquals(
                 "{\"name\":\"张*三\"}",
@@ -20,7 +19,7 @@ class NameDesensitizeTest {
     }
 
     @Test
-    void should_handle_blank_and_null_value() throws JsonProcessingException {
+    void should_handle_blank_and_null_value() {
         assertEquals(
                 "{\"name\":\"\"}",
                 mapper.writeValueAsString(new ChineseName("  ")));

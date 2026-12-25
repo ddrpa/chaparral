@@ -3,20 +3,22 @@ package cc.ddrpa.chaparral;
 import cc.ddrpa.chaparral.annotation.Sensitive;
 import cc.ddrpa.chaparral.desensitizer.DesensitizerFactory;
 import cc.ddrpa.chaparral.desensitizer.IDesensitizer;
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.databind.*;
-import com.fasterxml.jackson.databind.ser.ContextualSerializer;
-import com.fasterxml.jackson.databind.ser.std.StdSerializer;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonGenerator;
+import tools.jackson.databind.BeanProperty;
+import tools.jackson.databind.JavaType;
+import tools.jackson.databind.SerializationContext;
+import tools.jackson.databind.ValueSerializer;
+import tools.jackson.databind.ser.std.StdSerializer;
 
-import java.io.IOException;
 import java.util.Objects;
 
 import static cc.ddrpa.chaparral.Constant.DEFAULT_MASK;
 
-public class DesensitizeSerializer extends StdSerializer<Object> implements ContextualSerializer {
+public class DesensitizeSerializer extends StdSerializer<Object> {
     private IDesensitizer desensitizer;
 
-    protected DesensitizeSerializer() {
+    public DesensitizeSerializer() {
         super(Object.class);
     }
 
@@ -45,23 +47,28 @@ public class DesensitizeSerializer extends StdSerializer<Object> implements Cont
     }
 
     @Override
-    public void serialize(Object value, JsonGenerator gen, SerializerProvider provider) throws IOException {
+    public void serialize(Object value, JsonGenerator gen, SerializationContext provider) throws JacksonException {
         IDesensitizer desensitizer = getDesensitizer();
         if (Objects.nonNull(desensitizer)) {
             try {
-                gen.writeObject(desensitizer.desensitize(value));
+                Object masked = desensitizer.desensitize(value);
+                if (masked == null) {
+                    gen.writeNull();
+                } else {
+                    gen.writePOJO(masked);
+                }
             } catch (Exception e) {
                 gen.writeString(DEFAULT_MASK);
             }
         } else if (value instanceof String) {
             gen.writeString(DEFAULT_MASK);
         } else {
-            gen.writeObject(value);
+            gen.writePOJO(value);
         }
     }
 
     @Override
-    public JsonSerializer<?> createContextual(SerializerProvider prov, BeanProperty property) throws JsonMappingException {
+    public ValueSerializer<?> createContextual(SerializationContext prov, BeanProperty property) {
         if (Objects.nonNull(property)) {
             Sensitive annotation = property.getAnnotation(Sensitive.class);
             if (Objects.nonNull(annotation)) {

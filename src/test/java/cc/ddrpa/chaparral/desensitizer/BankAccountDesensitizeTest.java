@@ -1,8 +1,7 @@
 package cc.ddrpa.chaparral.desensitizer;
 
 import cc.ddrpa.chaparral.annotation.Sensitive;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import org.junit.jupiter.api.Test;
 
 import static cc.ddrpa.chaparral.enums.DesensitizeStrategy.BANK_ACCOUNT;
@@ -13,10 +12,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  */
 class BankAccountDesensitizeTest {
 
-    private static final ObjectMapper mapper = new ObjectMapper();
+    private static final JsonMapper mapper = JsonMapper.builder().build();
 
     @Test
-    void should_desensitize_debit_card() throws JsonProcessingException {
+    void should_desensitize_debit_card() {
         String original = "6223071354746919940";
         assertEquals(
                 "{\"card\":\"622307******9940\"}",
@@ -24,7 +23,7 @@ class BankAccountDesensitizeTest {
     }
 
     @Test
-    void should_desensitize_credit_card() throws JsonProcessingException {
+    void should_desensitize_credit_card() {
         String original = "6223071354746919";
         assertEquals(
                 "{\"card\":\"622307******6919\"}",
@@ -32,7 +31,7 @@ class BankAccountDesensitizeTest {
     }
 
     @Test
-    void should_handle_blank_and_null_value() throws JsonProcessingException {
+    void should_handle_blank_and_null_value() {
         assertEquals(
                 "{\"card\":\"\"}",
                 mapper.writeValueAsString(new CardNumber("  ")));

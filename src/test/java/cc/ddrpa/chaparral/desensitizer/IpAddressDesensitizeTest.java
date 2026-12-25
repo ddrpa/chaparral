@@ -1,8 +1,7 @@
 package cc.ddrpa.chaparral.desensitizer;
 
 import cc.ddrpa.chaparral.annotation.Sensitive;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import org.junit.jupiter.api.Test;
 
 import static cc.ddrpa.chaparral.enums.DesensitizeStrategy.IP;
@@ -13,10 +12,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  */
 class IpAddressDesensitizeTest {
 
-    private static final ObjectMapper mapper = new ObjectMapper();
+    private static final JsonMapper mapper = JsonMapper.builder().build();
 
     @Test
-    void should_desensitize_ipv4() throws JsonProcessingException {
+    void should_desensitize_ipv4() {
         assertMasked("192.0.2.1", "192.0.*.*");
         assertMasked("198.51.100.14", "198.51.*.*");
         assertMasked("203.0.113.255", "203.0.*.*");
@@ -27,7 +26,7 @@ class IpAddressDesensitizeTest {
     }
 
     @Test
-    void should_desensitize_ipv6() throws JsonProcessingException {
+    void should_desensitize_ipv6() {
         assertMasked("2001:db8:85a3:8d3:1319:8a2e:370:7344", "2001:db8:85a3:8d3:*:*:*:*");
         assertMasked("2001:0db8:85a3:0000:0000:8a2e:0370:7334", "2001:0db8:85a3:0000:*:*:*:*");
         assertMasked("2001:DB8:85A3::1", "2001:DB8:85A3:0:*:*:*:*");
@@ -44,7 +43,7 @@ class IpAddressDesensitizeTest {
     }
 
     @Test
-    void should_handle_invalid_blank_and_null_value() throws JsonProcessingException {
+    void should_handle_invalid_blank_and_null_value() {
         assertMasked("192.0.2", "");
         assertMasked("192.0.2.1.2", "");
         assertMasked("192.0.256.1", "");
@@ -60,7 +59,7 @@ class IpAddressDesensitizeTest {
                 mapper.writeValueAsString(new IpAddress(null)));
     }
 
-    private static void assertMasked(String ip, String expected) throws JsonProcessingException {
+    private static void assertMasked(String ip, String expected) {
         assertEquals(
                 "{\"ip\":\"" + expected + "\"}",
                 mapper.writeValueAsString(new IpAddress(ip)));

@@ -1,8 +1,7 @@
 package cc.ddrpa.chaparral.desensitizer;
 
 import cc.ddrpa.chaparral.annotation.Sensitive;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import org.junit.jupiter.api.Test;
 
 import static cc.ddrpa.chaparral.enums.DesensitizeStrategy.ID_CARD;
@@ -13,10 +12,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  */
 class IDCardDesensitizeTest {
 
-    private static final ObjectMapper mapper = new ObjectMapper();
+    private static final JsonMapper mapper = JsonMapper.builder().build();
 
     @Test
-    void should_desensitize() throws JsonProcessingException {
+    void should_desensitize() {
         String original = "330106190103070133";
         assertEquals(
                 "{\"id\":\"3****************3\"}",
@@ -24,7 +23,7 @@ class IDCardDesensitizeTest {
     }
 
     @Test
-    void should_handle_blank_and_null_value() throws JsonProcessingException {
+    void should_handle_blank_and_null_value() {
         assertEquals(
                 "{\"id\":\"\"}",
                 mapper.writeValueAsString(new IDCard("  ")));

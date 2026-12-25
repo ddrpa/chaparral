@@ -1,8 +1,7 @@
 package cc.ddrpa.chaparral.desensitizer;
 
 import cc.ddrpa.chaparral.annotation.Sensitive;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import org.junit.jupiter.api.Test;
 
 import static cc.ddrpa.chaparral.enums.DesensitizeStrategy.SOCIAL_MEDIA;
@@ -11,10 +10,10 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 class SocialMediaUsernameDesensitizeTest {
 
-    private static final ObjectMapper mapper = new ObjectMapper();
+    private static final JsonMapper mapper = JsonMapper.builder().build();
 
     @Test
-    void should_mask_short_username() throws JsonProcessingException {
+    void should_mask_short_username() {
         assertEquals(
                 "{\"username\":\"**\"}",
                 mapper.writeValueAsString(new Username("小A")));
@@ -24,7 +23,7 @@ class SocialMediaUsernameDesensitizeTest {
     }
 
     @Test
-    void should_mask_3_char_username() throws JsonProcessingException {
+    void should_mask_3_char_username() {
         assertEquals(
                 "{\"username\":\"一*人\"}",
                 mapper.writeValueAsString(new Username("一个人")));
@@ -34,7 +33,7 @@ class SocialMediaUsernameDesensitizeTest {
     }
 
     @Test
-    void should_mask_long_username() throws JsonProcessingException {
+    void should_mask_long_username() {
         assertEquals(
                 "{\"username\":\"云淡***轻\"}",
                 mapper.writeValueAsString(new Username("云淡风轻")));

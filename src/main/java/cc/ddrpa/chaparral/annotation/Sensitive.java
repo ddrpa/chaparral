@@ -4,7 +4,7 @@ import cc.ddrpa.chaparral.DesensitizeSerializer;
 import cc.ddrpa.chaparral.desensitizer.IDesensitizer;
 import cc.ddrpa.chaparral.enums.DesensitizeStrategy;
 import com.fasterxml.jackson.annotation.JacksonAnnotationsInside;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import tools.jackson.databind.annotation.JsonSerialize;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

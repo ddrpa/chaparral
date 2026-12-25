@@ -1,8 +1,7 @@
 package cc.ddrpa.chaparral.desensitizer;
 
 import cc.ddrpa.chaparral.annotation.Sensitive;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import org.junit.jupiter.api.Test;
 
 import static cc.ddrpa.chaparral.enums.DesensitizeStrategy.CELL;
@@ -13,10 +12,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  */
 class CellPhoneNumberDesensitizeTest {
 
-    private static final ObjectMapper mapper = new ObjectMapper();
+    private static final JsonMapper mapper = JsonMapper.builder().build();
 
     @Test
-    void should_desensitize() throws JsonProcessingException {
+    void should_desensitize() {
         String original = "18824769941";
         assertEquals(
                 "{\"cell\":\"188****9941\"}",
@@ -24,7 +23,7 @@ class CellPhoneNumberDesensitizeTest {
     }
 
     @Test
-    void should_handle_blank_and_null_value() throws JsonProcessingException {
+    void should_handle_blank_and_null_value() {
         assertEquals(
                 "{\"cell\":\"\"}",
                 mapper.writeValueAsString(new CellNumber("  ")));
