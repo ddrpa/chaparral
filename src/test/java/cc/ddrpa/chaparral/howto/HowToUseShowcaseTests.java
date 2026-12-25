@@ -3,8 +3,12 @@ package cc.ddrpa.chaparral.howto;
 import cc.ddrpa.chaparral.howto.entity.Address;
 import cc.ddrpa.chaparral.howto.entity.SystemUser;
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class HowToUseShowcaseTests {
     private static final ObjectMapper mapper = new ObjectMapper();
@@ -21,6 +25,18 @@ class HowToUseShowcaseTests {
 
     @Test
     void test() throws JsonProcessingException {
-        System.out.println(mapper.writeValueAsString(user));
+        String json = mapper.writeValueAsString(user);
+        JsonNode root = mapper.readTree(json);
+        assertEquals("张*三", root.get("realName").asText());
+        assertEquals("3****************3", root.get("idCard").asText());
+        assertEquals("622307******9940", root.get("bankAccount").asText());
+        assertEquals("n***y@ddrpa.cc", root.get("email").asText());
+        assertEquals("188****9941", root.get("mobile").asText());
+        JsonNode address = root.get("address");
+        assertEquals("浙江省", address.get("province").asText());
+        assertEquals("杭州市", address.get("city").asText());
+        assertEquals("西湖区桃源岭*号", address.get("detail").asText());
+        assertEquals("310001", address.get("zipCode").asText());
+        assertTrue(root.get("fieldShouldBeNullingOut").isNull());
     }
 }

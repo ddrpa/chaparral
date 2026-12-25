@@ -3,12 +3,12 @@ package cc.ddrpa.chaparral.desensitizer;
 import cc.ddrpa.chaparral.desensitizer.impl.*;
 import cc.ddrpa.chaparral.enums.DesensitizeStrategy;
 
-import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class DesensitizerFactory {
-    private static final Map<Class<?>, IDesensitizer<?>> classMap = new HashMap<>();
-    private static final Map<DesensitizeStrategy, IDesensitizer<?>> strategyMap = new HashMap<>();
+    private static final Map<Class<?>, IDesensitizer<?>> classMap = new ConcurrentHashMap<>();
+    private static final Map<DesensitizeStrategy, IDesensitizer<?>> strategyMap = new ConcurrentHashMap<>();
 
     private DesensitizerFactory() {
     }
@@ -47,8 +47,8 @@ public class DesensitizerFactory {
         }
         return classMap.computeIfAbsent(clazz, classAsKey -> {
             try {
-                return (IDesensitizer<?>) clazz.newInstance();
-            } catch (InstantiationException | IllegalAccessException e) {
+                return (IDesensitizer<?>) clazz.getDeclaredConstructor().newInstance();
+            } catch (ReflectiveOperationException e) {
                 throw new RuntimeException(e);
             }
         });

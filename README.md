@@ -5,6 +5,13 @@ Chaparral is a data desensitize helper designed to work with FasterXML/Jackson.
 「欉（cóng，音同丛）」是一款配合 FasterXML/Jackson 使用的数据脱敏工具，通过为敏感数据属性添加注解实现在
 JSON 序列化过程中脱敏。
 
+## 分支与版本说明
+
+| 分支 | 版本号 | Java 基线 | Jackson 版本 | 适用 Spring Boot 版本 | 说明 |
+| --- | --- | --- | --- | --- | --- |
+| `master` | `3.x`（从 `3.0.0` 起跳，与 Jackson 3 对齐） | Java 17+ | Jackson 3（`tools.jackson.*`） | Spring Boot 4+ | 主分支 |
+| `legacy-spring-boot3-support` | `1.x`（当前分支） | Java 8+ | Jackson 2（`com.fasterxml.jackson.*`） | Spring Boot 2 & 3 | 历史维护分支 |
+
 ## 添加依赖
 
 本项目制品通过 sonatype.org 同步到 Maven
